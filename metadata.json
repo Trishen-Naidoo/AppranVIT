@@ -1,0 +1,8 @@
+{
+  "name": "Sheldon",
+  "description": "AI study assistant for first-semester students at VIT Mauritius covering Engineering Physics, Basic Electrical and Electronic Engineering, Calculus, and Python.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

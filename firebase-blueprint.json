@@ -1,0 +1,351 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Authenticated student profile and preferences owned strictly by the student.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Firebase Authentication UID."
+        },
+        "displayName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120,
+          "description": "Student display name."
+        },
+        "photoUrl": {
+          "type": "string",
+          "maxLength": 500,
+          "description": "Optional profile photo URL."
+        },
+        "programme": {
+          "type": "string",
+          "maxLength": 80,
+          "description": "Editable degree programme (e.g. B.Tech CSE)."
+        },
+        "semester": {
+          "type": "string",
+          "maxLength": 40,
+          "description": "Editable semester label (e.g. Semester 1)."
+        },
+        "enrolledSubjects": {
+          "type": "array",
+          "description": "Selected subject IDs from the 4 Semester 1 theory subjects."
+        },
+        "dailyGoalTarget": {
+          "type": "integer",
+          "description": "Optional daily study goal target (1 to 100 questions per day)."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when the profile was created."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when the profile was last updated."
+        }
+      },
+      "required": ["uid", "displayName", "programme", "semester", "enrolledSubjects", "createdAt", "updatedAt"]
+    },
+    "ChatThread": {
+      "title": "ChatThread",
+      "description": "A named study chat thread belonging to one student and one subject.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "subjectId": {
+          "type": "string",
+          "enum": ["physics", "beee", "calculus", "python", "sheldon"]
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "questionCount": {
+          "type": "integer"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["userId", "subjectId", "title", "questionCount", "createdAt", "updatedAt"]
+    },
+    "ChatMessage": {
+      "title": "ChatMessage",
+      "description": "A single user question or tutor answer inside a ChatThread.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "chatId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "subjectId": {
+          "type": "string",
+          "enum": ["physics", "beee", "calculus", "python", "sheldon"]
+        },
+        "role": {
+          "type": "string",
+          "enum": ["user", "assistant"]
+        },
+        "text": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 15000
+        },
+        "calculations": {
+          "type": "array"
+        },
+        "sources": {
+          "type": "array"
+        },
+        "notFromNotes": {
+          "type": "boolean"
+        },
+        "reported": {
+          "type": "boolean"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["userId", "chatId", "subjectId", "role", "text", "reported", "createdAt"]
+    },
+    "CourseNote": {
+      "title": "CourseNote",
+      "description": "Uploaded course notes (extracted PDF or text) organized by subject and module for grounding tutor answers.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "subjectId": {
+          "type": "string",
+          "enum": ["physics", "beee", "calculus", "python", "sheldon"]
+        },
+        "moduleName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "fileName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 160
+        },
+        "sourceType": {
+          "type": "string",
+          "enum": ["pdf", "text"]
+        },
+        "content": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 60000
+        },
+        "charCount": {
+          "type": "integer"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["userId", "subjectId", "moduleName", "fileName", "sourceType", "content", "charCount", "createdAt", "updatedAt"]
+    },
+    "SharedNote": {
+      "title": "SharedNote",
+      "description": "Pre-uploaded shared course materials (up to 50 files per subject) readable by all students and managed strictly by the verified app maintainer.",
+      "type": "object",
+      "properties": {
+        "uploadedBy": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "subjectId": {
+          "type": "string",
+          "enum": ["physics", "beee", "calculus", "python", "sheldon"]
+        },
+        "moduleName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "fileName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 160
+        },
+        "sourceType": {
+          "type": "string",
+          "enum": ["pdf", "text"]
+        },
+        "content": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 60000
+        },
+        "charCount": {
+          "type": "integer"
+        },
+        "isPublic": {
+          "type": "boolean"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["uploadedBy", "subjectId", "moduleName", "fileName", "sourceType", "content", "charCount", "isPublic", "createdAt", "updatedAt"]
+    },
+    "Announcement": {
+      "title": "Announcement",
+      "description": "Public campus/batch announcement readable by all students & guests and managed strictly by verified faculty/class rep moderators.",
+      "type": "object",
+      "properties": {
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 160
+        },
+        "category": {
+          "type": "string",
+          "enum": ["Exam / Quiz", "Lab Schedule", "General Notice", "Event"]
+        },
+        "targetGroup": {
+          "type": "string",
+          "enum": ["All First-Years", "Computer Engineering", "Data Science", "AI & ML", "Civil Engineering"]
+        },
+        "body": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 5000
+        },
+        "postedBy": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "authorUid": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "linkUrl": {
+          "type": "string",
+          "maxLength": 500,
+          "pattern": "^https?://.*"
+        },
+        "pinned": {
+          "type": "boolean"
+        },
+        "isPublic": {
+          "type": "boolean"
+        },
+        "expiryDate": {
+          "type": "string",
+          "maxLength": 20,
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["title", "category", "targetGroup", "body", "postedBy", "authorUid", "pinned", "isPublic", "createdAt", "updatedAt"]
+    },
+    "AnnouncementModerator": {
+      "title": "AnnouncementModerator",
+      "description": "Verified faculty or Batch '26 representative authorized by the app admin to post and manage announcements.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "roleLabel": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 60
+        },
+        "addedBy": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["uid", "roleLabel", "addedBy", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Private student profile documents keyed by Firebase Auth UID."
+    },
+    "/users/{userId}/chats/{chatId}": {
+      "schema": { "$ref": "#/entities/ChatThread" },
+      "description": "Private named chat threads per student."
+    },
+    "/users/{userId}/chats/{chatId}/messages/{messageId}": {
+      "schema": { "$ref": "#/entities/ChatMessage" },
+      "description": "Messages belonging to a student's chat thread."
+    },
+    "/users/{userId}/notes/{noteId}": {
+      "schema": { "$ref": "#/entities/CourseNote" },
+      "description": "Private uploaded course notes per student, organized by subject and module."
+    },
+    "/sharedNotes/{noteId}": {
+      "schema": { "$ref": "#/entities/SharedNote" },
+      "description": "Public pre-uploaded shared course library documents readable by all students and writable only by the verified maintainer."
+    },
+    "/announcements/{announcementId}": {
+      "schema": { "$ref": "#/entities/Announcement" },
+      "description": "Public announcements readable by all visitors and managed strictly by verified admin or announcement moderators."
+    },
+    "/announcementModerators/{userId}": {
+      "schema": { "$ref": "#/entities/AnnouncementModerator" },
+      "description": "Authorized faculty/class rep moderator allowlist keyed by Firebase UID and managed strictly by the verified admin."
+    }
+  }
+}
