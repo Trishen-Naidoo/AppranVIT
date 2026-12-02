@@ -24,7 +24,6 @@ AppranVIT is an AI study companion for first-semester students at **VIT Mauritiu
 - **Practice**: exercises and practice questions per subject.
 - **Built for VIT Mauritius**: tuned to the first-semester syllabus rather than generic content.
 
-> Add or remove items above to match what is currently live (e.g. circuit illustrations, generated practice papers, lab support).
 
 ## Who it's for
 
