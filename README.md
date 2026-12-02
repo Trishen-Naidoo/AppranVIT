@@ -61,7 +61,7 @@ AppranVIT is a study aid, not a replacement for lectures, textbooks or your lect
 
 ## Author
 
-Built by **Trishen**, Computer Engineering student at VIT Mauritius.
+Built by Computer Engineering student at VIT Mauritius.
 
 ## Feedback
 
