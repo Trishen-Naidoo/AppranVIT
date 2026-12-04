@@ -65,4 +65,6 @@ Built by Computer Engineering student at VIT Mauritius.
 
 ## Feedback
 
-Found a wrong answer or have a feature idea? Contact the author or share it in your class group.
+Found a wrong answer or have a feature idea? Contact the me or share it in  class group.
+
+##Built with the help of Google Gemini
